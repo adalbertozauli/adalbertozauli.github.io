@@ -1,0 +1,75 @@
+.zds :is(.zds-card, .zds-empty, .zds-dialog) {
+  padding: var(--zds-space-5);
+  border: var(--zds-border-default) solid var(--zds-panel-border);
+  border-radius: var(--zds-panel-radius);
+  background: var(--zds-panel-fill);
+  overflow-wrap: anywhere;
+}
+.zds :is(.zds-card, .zds-empty, .zds-dialog, .zds-alert) :where(h2, h3, h4, p) { margin: 0; }
+.zds :is(.zds-card, .zds-empty, .zds-dialog, .zds-alert) :where(h2, h3, h4) + p { margin-block-start: var(--zds-space-2); }
+.zds .zds-metric strong {
+  display: block;
+  font-size: var(--zds-type-metric);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--zds-leading-tight);
+}
+.zds .zds-muted { color: var(--zds-muted); }
+.zds .zds-table-wrap { max-inline-size: 100%; overflow-x: auto; }
+.zds .zds-table { inline-size: 100%; border-collapse: collapse; background: var(--zds-panel-fill); }
+.zds .zds-table :is(th, td) {
+  box-sizing: border-box;
+  padding: var(--zds-cell-padding-block) var(--zds-space-3);
+  text-align: start;
+  border-block-end: var(--zds-border-default) solid var(--zds-line);
+}
+.zds .zds-table caption { text-align: start; padding: var(--zds-space-2) var(--zds-space-3); font-weight: var(--zds-weight-semibold); }
+.zds .zds-table thead { background: var(--zds-table-header); }
+.zds .zds-table tbody td { block-size: var(--zds-row-height); }
+.zds .zds-table tbody tr:is(:hover,:focus-within) { background: var(--zds-hover); }
+.zds .zds-numeric { font-variant-numeric: tabular-nums; }
+.zds[data-variant="tech"] .zds-numeric { font-family: var(--zds-font-mono); }
+.zds [data-tone="success"] { --zds-tone-fill: var(--zds-status-success-fill); --zds-tone-text: var(--zds-status-success-text); }
+.zds [data-tone="warning"] { --zds-tone-fill: var(--zds-status-warning-fill); --zds-tone-text: var(--zds-status-warning-text); }
+.zds [data-tone="danger"] { --zds-tone-fill: var(--zds-status-danger-fill); --zds-tone-text: var(--zds-status-danger-text); }
+.zds [data-tone="info"] { --zds-tone-fill: var(--zds-status-info-fill); --zds-tone-text: var(--zds-status-info-text); }
+.zds :is(.zds-badge, .zds-alert, .zds-toast) {
+  background: var(--zds-tone-fill, var(--zds-muted-surface));
+  color: var(--zds-tone-text, var(--zds-text));
+}
+.zds .zds-badge {
+  display: inline-flex;
+  gap: var(--zds-space-2);
+  align-items: center;
+  border-radius: var(--zds-pill);
+  padding: var(--zds-space-1) var(--zds-space-2);
+  font-size: var(--zds-type-caption);
+  font-weight: var(--zds-weight-semibold);
+}
+.zds .zds-badge::before { content: ""; inline-size: var(--zds-glyph-indicator); block-size: var(--zds-glyph-indicator); background: currentColor; border-radius: var(--zds-pill); }
+.zds :is(.zds-alert, .zds-toast) { padding: var(--zds-space-3); border-radius: var(--zds-control-radius); overflow-wrap: anywhere; }
+.zds .zds-toast { display: flex; align-items: center; justify-content: space-between; gap: var(--zds-space-2); }
+.zds .zds-dialog {
+  inline-size: min(var(--zds-dialog-width), calc(100% - 2 * var(--zds-space-4)));
+  max-block-size: calc(100% - 2 * var(--zds-space-4));
+}
+.zds .zds-dialog::backdrop { background: var(--zds-dialog-scrim); }
+.zds .zds-dialog[open] { animation: zds-dialog-enter var(--zds-duration-fast) var(--zds-easing); }
+.zds .zds-dialog-actions { display: flex; justify-content: end; flex-wrap: wrap; gap: var(--zds-space-2); margin-block-start: var(--zds-space-4); }
+.zds .zds-progress { display: inline-flex; align-items: center; gap: var(--zds-space-2); }
+.zds .zds-spinner {
+  display: inline-block;
+  flex: none;
+  inline-size: var(--zds-spinner-size);
+  block-size: var(--zds-spinner-size);
+  border: var(--zds-border-strong) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--zds-pill);
+  color: var(--zds-spinner-ink);
+  animation: zds-spin var(--zds-spinner-cycle-ms) linear infinite;
+}
+.zds .zds-button .zds-spinner { color: currentColor; }
+@keyframes zds-spin { to { transform: rotate(1turn); } }
+@keyframes zds-dialog-enter { from { transform: translateY(var(--zds-space-1)); } }
+@media (prefers-reduced-motion: reduce) {
+  .zds :is(.zds-dialog[open], .zds-spinner) { animation: none; }
+}

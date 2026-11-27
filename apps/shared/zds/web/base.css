@@ -1,0 +1,54 @@
+.zds {
+  color-scheme: light;
+  --_zds-glass-fill: initial;
+  --_zds-glass-edge: initial;
+  --_zds-glass-shadow: none;
+  --_zds-glass-filter: none;
+}
+.zds[data-mode="dark"] { color-scheme: dark; }
+.zds :where([class^="zds-"], [class*=" zds-"]) { box-sizing: border-box; }
+.zds [hidden] { display: none !important; }
+.zds .zds-sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.zds :is(.zds-button, .zds-field, .zds-tab, .zds-side-link, .zds-table-wrap, .zds-dialog):focus-visible,
+.zds :is(.zds-choice, .zds-segment) input:focus-visible {
+  outline: var(--zds-focus-width) solid var(--zds-focus);
+  outline-offset: var(--zds-focus-offset);
+}
+.zds .zds-icon { inline-size: var(--zds-size-icon); block-size: var(--zds-size-icon); flex: none; }
+.zds :where(.zds-button, .zds-field, .zds-tab, .zds-side-link, .zds-choice, .zds-segment, .zds-card,
+  .zds-badge, .zds-table, .zds-alert, .zds-toast, .zds-dialog, .zds-empty, .zds-progress) {
+  font: var(--zds-weight-normal) var(--zds-type-label)/var(--zds-leading-body) var(--zds-font-sans);
+  color: var(--zds-text);
+}
+
+.zds[data-variant="glass"] {
+  --_zds-glass-fill: var(--zds-material);
+  --_zds-glass-edge: var(--zds-material-edge);
+  --_zds-glass-shadow: 0 var(--zds-material-shadow-y) var(--zds-material-shadow-blur) var(--zds-material-shadow-color),
+    inset 0 var(--zds-material-highlight) var(--zds-material-edge);
+}
+@supports ((backdrop-filter: blur(1px)) and (background: color-mix(in srgb, white, transparent))) {
+  @media (not (prefers-reduced-transparency: reduce)) {
+    .zds[data-variant="glass"] {
+      --_zds-glass-fill: color-mix(in srgb, var(--zds-material) calc(var(--zds-material-opacity) * 100%), transparent);
+      --_zds-glass-filter: blur(var(--zds-material-blur));
+    }
+  }
+}
+.zds :is(.zds-glass-material, .zds-sidebar) {
+  box-shadow: var(--_zds-glass-shadow);
+  backdrop-filter: var(--_zds-glass-filter);
+}
+.zds .zds-glass-material {
+  color: var(--zds-text);
+  background: var(--_zds-glass-fill, var(--zds-panel-fill));
+  border: var(--zds-border-default) solid var(--_zds-glass-edge, var(--zds-panel-border));
+  border-radius: var(--zds-panel-radius);
+}
